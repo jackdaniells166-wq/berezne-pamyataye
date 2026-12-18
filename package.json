@@ -1,0 +1,27 @@
+{
+  "name": "berezne-pamyataye",
+  "version": "1.0.0",
+  "description": "Меморіал «Березнівщина пам'ятає» — живий електронний меморіал пам'яті полеглих Захисників",
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "eleventy",
+    "build:prod": "NODE_ENV=production eleventy",
+    "search:index": "node scripts/build-search-index.js",
+    "pdf:extract": "node scripts/parse-pdf.js",
+    "cms:proxy": "wrangler dev",
+    "deploy": "wrangler pages deploy _site"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "^3.0.0",
+    "@11ty/eleventy-img": "^4.0.0",
+    "minisearch": "^6.3.0",
+    "slugify": "^1.6.6"
+  },
+  "devDependencies": {
+    "wrangler": "^3.0.0",
+    "pdfjs-dist": "^4.0.0",
+    "sharp": "^0.33.0"
+  },
+  "engines": { "node": ">=20" },
+  "private": true
+}

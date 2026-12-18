@@ -1,0 +1,7 @@
+node_modules
+_site
+*.log
+.DS_Store
+src/content/defenders/.raw/
+scripts/
+wrangler.toml
