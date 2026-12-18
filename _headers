@@ -1,0 +1,5 @@
+/pages/*
+  Cache-Control: public, max-age=604800
+
+/search.json
+  Cache-Control: public, max-age=86400

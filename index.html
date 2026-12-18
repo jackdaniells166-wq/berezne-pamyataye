@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Під покровом вічності. Книга перша</title>
+<meta name="description" content="Книга-спомин про земляків з Березнівської, Малинської та Соснівської громад Рівненської області, які загинули, захищаючи Україну в 2014–2025 роках.">
+<meta name="theme-color" content="#F3ECDD">
+<meta property="og:type" content="book">
+<meta property="og:title" content="Під покровом вічності. Книга перша">
+<meta property="og:description" content="Полеглі за незалежність України в російсько-українській війні 2014–2025 років. Читати онлайн.">
+<!-- Після публікації замініть на повну адресу, напр. https://ваш-домен/pages/s/001.webp -->
+<meta property="og:image" content="pages/s/001.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap&subset=cyrillic">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="home">
+  <img class="cover" src="pages/s/001.webp" alt="Обкладинка книги «Під покровом вічності»">
+  <h1>Під покровом вічності</h1>
+  <p class="sub">Полеглі за незалежність України в російсько-українській війні, 2014–2025 роки</p>
+  <p class="where">Березнівська, Малинська та Соснівська громади Рівненської області. Книга перша</p>
+
+  <p class="lead">Книга-спомин на вшанування земляків з колишнього Березнівського району Рівненської області, які загинули, захищаючи Україну від російського окупанта в 2014–2025 роках.</p>
+
+  <div class="actions">
+    <a class="btn" id="read" href="#1">Читати книгу</a>
+    <a class="btn ghost" id="cont" href="#1" hidden>Продовжити зі сторінки <span id="contn"></span></a>
+  </div>
+
+  <dl class="colophon">
+    <dt>Упорядниця</dt><dd>Алла Семенчук</dd>
+    <dt>Редактор</dt><dd>Борис Боровець</dd>
+    <dt>Видавництво</dt><dd>«Волинські обереги», Рівне, 2026</dd>
+    <dt>Обсяг</dt><dd>360 сторінок</dd>
+    <dt>ISBN</dt><dd>978-617-8624-70-5</dd>
+  </dl>
+  <p class="thanks">Доземний уклін усім названим і неназваним добродійникам, завдяки підтримці яких вийшла ця Книга.</p>
+</main>
+
+<section id="reader" hidden>
+  <header class="bar top">
+    <button class="tbtn" id="back" type="button" aria-label="До опису книги">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      <span>Про книгу</span>
+    </button>
+    <button class="tbtn" id="opensearch" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <span>Пошук</span>
+    </button>
+  </header>
+  <div id="stage"><img id="pg" alt="" draggable="false"></div>
+  <footer class="bar bottom">
+    <button class="tbtn" id="prev" type="button">Назад</button>
+    <label class="pager">Сторінка <input id="pn" type="number" inputmode="numeric" min="1" max="360" aria-label="Номер сторінки"> з 360</label>
+    <button class="tbtn" id="next" type="button">Далі</button>
+  </footer>
+</section>
+
+<div id="srch" hidden role="dialog" aria-label="Пошук по книзі">
+  <div class="bar top">
+    <input id="q" type="search" placeholder="Прізвище, ім’я або село" autocomplete="off" enterkeyhint="search">
+    <button class="tbtn" id="closesearch" type="button">Закрити</button>
+  </div>
+  <div id="res" aria-live="polite"></div>
+</div>
+
+<noscript><p style="padding:1rem">Для читання книги потрібен JavaScript.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
