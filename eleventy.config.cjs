@@ -1,6 +1,7 @@
 const Image = require("@11ty/eleventy-img");
 const slugify = require("slugify");
 const htmlmin = require("html-minifier-terser");
+const CleanCSS = require("clean-css");
 const fs = require("fs");
 
 async function imageShortcode(src, alt, classes) {
@@ -42,11 +43,13 @@ module.exports = function(eleventyConfig) {
 
   // Shortcodes
   eleventyConfig.addAsyncShortcode("image", imageShortcode);
+
+  // Filters
   eleventyConfig.addFilter("inlineCss", (path) => {
-    return fs.readFileSync(path, 'utf8');
+    let css = fs.readFileSync(path, 'utf8');
+    return new CleanCSS({}).minify(css).styles;
   });
 
-  // Transliteration slug filter
   eleventyConfig.addFilter("slugify", str => slugify(str, { lower: true, locale: "uk" }));
 
   // Date formatting - handles DD-MM-YYYY format
@@ -73,7 +76,7 @@ module.exports = function(eleventyConfig) {
     return d.toISOString().split('T')[0];
   });
 
-  // Minify HTML
+  // Minify HTML & CSS
   if (process.env.NODE_ENV === "production") {
     eleventyConfig.addTransform("htmlmin", function(content) {
       if (this.page.outputPath && this.page.outputPath.endsWith(".html") && !this.page.outputPath.includes("admin")) {
@@ -85,6 +88,10 @@ module.exports = function(eleventyConfig) {
         return minified;
       }
       return content;
+    });
+
+    eleventyConfig.addFilter("cssmin", function(code) {
+      return new CleanCSS({}).minify(code).styles;
     });
   }
 

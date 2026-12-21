@@ -5,19 +5,33 @@
   Referrer-Policy: strict-origin-when-cross-origin
 
 # Static Assets
-/assets/*
+/assets/img/*
   Cache-Control: public, max-age=31536000, immutable
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 /pdf-images/*
   Cache-Control: public, max-age=31536000, immutable
+/assets/css/*.css
+  Cache-Control: public, max-age=3600, must-revalidate
+/assets/js/*.js
+  Cache-Control: public, max-age=3600, must-revalidate
 
 # Search Index
 /assets/search.json
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=300, must-revalidate
 
 # HTML Pages
-/*.html
-  Cache-Control: public, max-age=0, must-revalidate
 /
+  Cache-Control: public, max-age=0, must-revalidate
+/memorial/*
+  Cache-Control: public, max-age=0, must-revalidate
+/book/*
+  Cache-Control: public, max-age=0, must-revalidate
+/about/*
+  Cache-Control: public, max-age=0, must-revalidate
+/download/*
+  Cache-Control: public, max-age=0, must-revalidate
+/content/*
+  Cache-Control: public, max-age=0, must-revalidate
+/admin/*
   Cache-Control: public, max-age=0, must-revalidate

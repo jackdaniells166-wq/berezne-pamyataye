@@ -12,11 +12,11 @@
   {% endif %}
 
   <link rel="preconnect" href="{{ metadata.url }}">
-  <style>
-    {% if env.NODE_ENV == 'production' %}
+  {% if env.NODE_ENV == 'production' %}
+    <style>
       {{ "/src/assets/css/critical/base.css" | inlineCss | safe }}
-    {% endif %}
-  </style>
+    </style>
+  {% endif %}
   {% if env.NODE_ENV !== 'production' %}
     <link rel="stylesheet" href="/assets/css/main.css">
   {% else %}
