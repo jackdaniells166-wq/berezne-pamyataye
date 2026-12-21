@@ -9,7 +9,7 @@
     "build:prod": "npm run search:index && NODE_ENV=production eleventy && node scripts/minify-css.js",
     "search:index": "node scripts/build-search-index.js",
     "pdf:extract": "node scripts/parse-pdf.js",
-    "cms:proxy": "wrangler dev",
+    "cms:proxy": "wrangler dev --config workers/cms-oauth-proxy/wrangler.toml",
     "deploy": "wrangler pages deploy _site",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
   },

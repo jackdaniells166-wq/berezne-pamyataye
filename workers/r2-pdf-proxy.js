@@ -21,6 +21,13 @@ export default {
       return new Response(null, { headers: corsHeaders });
     }
 
+    if (request.method !== "GET" && request.method !== "HEAD") {
+      return new Response("Method Not Allowed", {
+        status: 405,
+        headers: { ...corsHeaders, "Allow": "GET, HEAD, OPTIONS" },
+      });
+    }
+
     try {
       if (path === "/api/pdf/download" || path === "/api/pdf/download/") {
         return handleDownload(request, env, corsHeaders);
@@ -40,40 +47,22 @@ export default {
 };
 
 async function handleDownload(request, env, corsHeaders) {
-  const bucket = env.R2_BUCKET;
-  const objectKey = "pid-pokrovom-vichnosti.pdf";
-
-  const object = await bucket.get(objectKey);
-
-  if (!object) {
-    return new Response(JSON.stringify({ error: "PDF not found in R2" }), {
-      status: 404,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
-  }
-
-  const headers = new Headers(corsHeaders);
-  headers.set("Content-Type", "application/pdf");
-  headers.set("Content-Disposition", `attachment; filename="pid-pokrovom-vichnosti.pdf"`);
-  headers.set("Content-Length", object.size.toString());
-  headers.set("Accept-Ranges", "bytes");
-  headers.set("Cache-Control", "public, max-age=3600");
-
-  // Handle Range requests for large file support
-  const rangeHeader = request.headers.get("Range");
-  if (rangeHeader) {
-    return handleRangeRequest(object, rangeHeader, headers);
-  }
-
-  return new Response(object.body, { headers });
+  return servePdf(request, env, corsHeaders, "attachment");
 }
 
 async function handleStream(request, env, corsHeaders) {
-  // For inline viewing/streaming
+  return servePdf(request, env, corsHeaders, "inline");
+}
+
+async function servePdf(request, env, corsHeaders, disposition) {
   const bucket = env.R2_BUCKET;
   const objectKey = "pid-pokrovom-vichnosti.pdf";
+  const isHead = request.method === "HEAD";
+  const rangeHeader = request.headers.get("Range");
 
-  const object = await bucket.get(objectKey);
+  const object = isHead || rangeHeader
+    ? await bucket.head(objectKey)
+    : await bucket.get(objectKey);
 
   if (!object) {
     return new Response(JSON.stringify({ error: "PDF not found in R2" }), {
@@ -84,22 +73,22 @@ async function handleStream(request, env, corsHeaders) {
 
   const headers = new Headers(corsHeaders);
   headers.set("Content-Type", "application/pdf");
-  headers.set("Content-Disposition", 'inline; filename="pid-pokrovom-vichnosti.pdf"');
+  headers.set("Content-Disposition", `${disposition}; filename="${objectKey}"`);
   headers.set("Content-Length", object.size.toString());
   headers.set("Accept-Ranges", "bytes");
   headers.set("Cache-Control", "public, max-age=3600");
 
-  const rangeHeader = request.headers.get("Range");
   if (rangeHeader) {
-    return handleRangeRequest(object, rangeHeader, headers);
+    return handleRangeRequest(env, object, rangeHeader, headers, isHead);
   }
 
-  return new Response(object.body, { headers });
+  return new Response(isHead ? null : object.body, { headers });
 }
 
-async function handleRangeRequest(object, rangeHeader, headers) {
+async function handleRangeRequest(env, object, rangeHeader, headers, isHead) {
   const match = rangeHeader.match(/bytes=(\d+)-(\d*)/);
   if (!match) {
+    headers.delete("Content-Length");
     return new Response("Invalid Range", { status: 400, headers });
   }
 
@@ -107,6 +96,7 @@ async function handleRangeRequest(object, rangeHeader, headers) {
   const end = match[2] ? parseInt(match[2], 10) : object.size - 1;
 
   if (start >= object.size || end >= object.size || start > end) {
+    headers.delete("Content-Length");
     headers.set("Content-Range", `bytes */${object.size}`);
     return new Response(null, { status: 416, headers });
   }
@@ -116,12 +106,17 @@ async function handleRangeRequest(object, rangeHeader, headers) {
   headers.set("Content-Length", chunkSize.toString());
   headers.set("Accept-Ranges", "bytes");
 
-  // R2 supports range reads via the Range header on get()
-  const rangeObject = await object.bucket.get(object.key, {
-    range: [start, end],
+  if (isHead) {
+    return new Response(null, { status: 206, headers });
+  }
+
+  const rangeObject = await env.R2_BUCKET.get(object.key, {
+    range: { offset: start, length: chunkSize },
   });
 
   if (!rangeObject) {
+    headers.delete("Content-Length");
+    headers.set("Content-Range", `bytes */${object.size}`);
     return new Response("Range not satisfiable", { status: 416, headers });
   }
 
