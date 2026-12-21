@@ -123,14 +123,14 @@ permalink: "/memorial/{{ defender.data.slug }}/"
           {% endif %}
         {% endfor %}
         {% if currentIndex > 0 %}
-        <a href="{{ defendersList[currentIndex - 1].url }}" class="nav-prev" rel="prev">
+        <a href="/memorial/{{ defendersList[currentIndex - 1].data.slug }}/" class="nav-prev" rel="prev">
           <svg class="icon-prev" aria-hidden="true"><use href="/assets/svg/sprite.svg#icon-chevron-left"></use></svg>
           <span class="nav-label">Попередній захисник</span>
           <span class="nav-name">{{ defendersList[currentIndex - 1].data.surname }} {{ defendersList[currentIndex - 1].data.givenName }}</span>
         </a>
         {% endif %}
         {% if currentIndex >= 0 and currentIndex < defendersList.length - 1 %}
-        <a href="{{ defendersList[currentIndex + 1].url }}" class="nav-next" rel="next">
+        <a href="/memorial/{{ defendersList[currentIndex + 1].data.slug }}/" class="nav-next" rel="next">
           <span class="nav-label">Наступний захисник</span>
           <span class="nav-name">{{ defendersList[currentIndex + 1].data.surname }} {{ defendersList[currentIndex + 1].data.givenName }}</span>
           <svg class="icon-next" aria-hidden="true"><use href="/assets/svg/sprite.svg#icon-chevron-right"></use></svg>

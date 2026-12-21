@@ -28,6 +28,7 @@ async function imageShortcode(src, alt, classes) {
 }
 
 module.exports = function(eleventyConfig) {
+  eleventyConfig.addGlobalData("NODE_ENV", process.env.NODE_ENV);
   // Collections
   eleventyConfig.addCollection("defenders", api => api.getFilteredByGlob("src/content/defenders/*.md"));
   eleventyConfig.addCollection("defendersByHromada", api => {
@@ -46,7 +47,8 @@ module.exports = function(eleventyConfig) {
 
   // Filters
   eleventyConfig.addFilter("inlineCss", (path) => {
-    let css = fs.readFileSync(path, 'utf8');
+    let cssPath = path.replace(/^\/+/, '');
+    let css = fs.readFileSync(cssPath, 'utf8');
     return new CleanCSS({}).minify(css).styles;
   });
 

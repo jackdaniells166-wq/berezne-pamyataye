@@ -26,12 +26,12 @@
   <div id="search-panel" class="search-panel" role="search" aria-label="Пошук по меморіалу" hidden>
     <div class="container">
       <form class="search-form" action="/memorial/" method="get">
-        <label for="search-input" class="visually-hidden">Пошук захисників</label>
-        <input type="search" id="search-input" name="q" placeholder="Пошук за ім'ям, прізвищем, громадою..." class="search-input" autocomplete="off" aria-autocomplete="list">
+        <label for="header-search-input" class="visually-hidden">Пошук захисників</label>
+        <input type="search" id="header-search-input" name="q" placeholder="Пошук за ім'ям, прізвищем, громадою..." class="search-input" autocomplete="off" aria-autocomplete="list">
         <button type="submit" class="btn btn-primary search-submit">Знайти</button>
         <button type="button" class="search-close" aria-label="Закрити пошук"><svg class="icon-close" aria-hidden="true"><use href="/assets/svg/sprite.svg#icon-close"></use></svg></button>
       </form>
-      <div id="search-results" class="search-results" role="listbox" aria-label="Результати пошуку"></div>
+      <div id="header-search-results" class="search-results" role="listbox" aria-label="Результати пошуку" aria-live="polite"></div>
     </div>
   </div>
 </header>

@@ -6,7 +6,7 @@
   const searchToggle = document.querySelector('.search-toggle');
   const searchPanel = document.getElementById('search-panel');
   const searchClose = document.querySelector('.search-close');
-  const searchInput = document.getElementById('search-input');
+  const searchInput = document.getElementById('header-search-input');
 
   if (searchToggle && searchPanel) {
     searchToggle.addEventListener('click', function() {
@@ -33,6 +33,7 @@
       if (e.key === 'Escape' && !searchPanel.hasAttribute('hidden')) {
         searchPanel.setAttribute('hidden', '');
         searchToggle.setAttribute('aria-expanded', 'false');
+        searchToggle.focus();
       }
     });
   }

@@ -283,7 +283,8 @@ export class SearchUI {
   selectNext() {
     if (!this.isOpen || this.currentResults.length === 0) return;
 
-    this.selectedIndex = Math.min(this.selectedIndex + 1, this.currentResults.length - 1);
+    const maxIndex = Math.min(this.currentResults.length, 10) - 1;
+    this.selectedIndex = Math.min(this.selectedIndex + 1, maxIndex);
     this.updateSelection();
   }
 

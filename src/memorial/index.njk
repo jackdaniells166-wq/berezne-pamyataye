@@ -43,7 +43,7 @@ permalink: "/memorial/{% if pagination.pageNumber > 0 %}page-{{ pagination.pageN
     <div class="defenders-grid" role="list" aria-label="Список захисників">
       {% for defender in defenders %}
       <article class="defender-card" role="listitem">
-        <a href="{{ defender.url }}" class="defender-card-link">
+        <a href="/memorial/{{ defender.data.slug }}/" class="defender-card-link">
           <div class="defender-photo">
             {% if defender.photo %}
             <img src="{{ defender.photo }}" alt="" loading="lazy">
