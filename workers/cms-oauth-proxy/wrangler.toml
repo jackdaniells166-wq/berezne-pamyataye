@@ -4,7 +4,7 @@ compatibility_date = "2024-12-01"
 
 [vars]
 # Публічний ID OAuth-додатку GitHub (заміниш після створення GitHub OAuth App)
-GITHUB_CLIENT_ID = "REPLACE_WITH_GITHUB_CLIENT_ID"
+GITHUB_CLIENT_ID = "Ov23lixgSpSdmTkA7osb"
 # Дозволені origins для Decap CMS popup postMessage і CORS (через кому)
 ALLOWED_ORIGINS = "https://berezne-pamyataye.pages.dev"
 
