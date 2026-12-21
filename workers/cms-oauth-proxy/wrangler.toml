@@ -1,0 +1,8 @@
+name = "cms-oauth-proxy"
+main = "../cms-oauth-proxy.js"
+compatibility_date = "2024-12-01"
+
+[vars]
+GITHUB_CLIENT_ID = "GITHUB_CLIENT_ID"
+GITHUB_CLIENT_SECRET = "GITHUB_CLIENT_SECRET"
+JWT_SECRET = "JWT_SECRET"

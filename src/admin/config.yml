@@ -1,7 +1,8 @@
 backend:
-  name: git-gateway
-  branch: main
+  name: github
+  branch: master
   repo: jackdaniells166-wq/berezne-pamyataye
+  base_url: https://berezne-pamyataye.pages.dev
   site_url: https://berezne-pamyataye.pages.dev
   commit_messages:
     create: 'Create {{collection}} "{{slug}}"'

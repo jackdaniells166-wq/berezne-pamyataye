@@ -4,27 +4,3 @@ pages_build_output_dir = "_site"
 
 [env.production]
 vars = { ENVIRONMENT = "production" }
-
-# CMS OAuth proxy worker
-[[workers]]
-name = "cms-oauth-proxy"
-main = "workers/cms-oauth-proxy.js"
-compatibility_date = "2024-12-01"
-vars = {
-  GITHUB_CLIENT_ID = "GITHUB_CLIENT_ID",
-  GITHUB_CLIENT_SECRET = "GITHUB_CLIENT_SECRET",
-  JWT_SECRET = "JWT_SECRET"
-}
-routes = [
-  { pattern = "berezne-pamyataye.pages.dev/oauth/*", zone_name = "berezne-pamyataye.pages.dev" },
-]
-
-# R2 binding for PDF
-[[r2_buckets]]
-binding = "R2_BUCKET"
-bucket_name = "berezne-pamyataye-pdf"
-
-# KV namespace for token storage (optional, using cookies instead)
-# [[kv_namespaces]]
-# binding = "CMS_KV"
-# id = "your-kv-namespace-id"
