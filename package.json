@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "eleventy --serve",
     "build": "npm run search:index && eleventy",
-    "build:prod": "npm run search:index && NODE_ENV=production eleventy",
+    "build:prod": "npm run search:index && NODE_ENV=production eleventy && node scripts/minify-css.js",
     "search:index": "node scripts/build-search-index.js",
     "pdf:extract": "node scripts/parse-pdf.js",
     "cms:proxy": "wrangler dev",
@@ -21,6 +21,8 @@
   "devDependencies": {
     "@11ty/eleventy-img": "^7.1.1",
     "@babel/preset-env": "^8.1.5",
+    "clean-css": "^5.3.3",
+    "glob": "^15.0.9",
     "html-minifier-terser": "^7.2.0",
     "jest": "^30.5.2",
     "pdf-parse": "^2.4.5",
