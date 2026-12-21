@@ -1,0 +1,11 @@
+node_modules/
+_site/
+.wrangler/
+.env
+.env.*
+*.log
+pdf-images/
+extracted_images/
+*.pdf
+defenders.json
+search.json

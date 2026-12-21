@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uk" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#02534D">
+  <title>{{ title }}{% if title !== metadata.siteName %} — {{ metadata.siteName }}{% endif %}</title>
+  <meta name="description" content="{{ description or metadata.description }}">
+
+  {% if page.url !== "/" %}
+  <link rel="canonical" href="{{ metadata.url }}{{ page.url }}">
+  {% endif %}
+
+  <link rel="preconnect" href="{{ metadata.url }}">
+  <link rel="preload" as="style" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/Manrope-Regular.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/Manrope-SemiBold.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/Manrope-ExtraBold.woff2">
+
+  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  {% include "partials/skip-link.njk" %}
+  {% include "partials/header.njk" %}
+
+  <main id="main-content" role="main">
+    {{ content | safe }}
+  </main>
+
+  {% include "partials/footer.njk" %}
+
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

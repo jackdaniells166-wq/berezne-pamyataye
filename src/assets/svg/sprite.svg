@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="logo-main" viewBox="0 0 2000 2000" width="2000" height="2000">
+    <path d="M988.328 1510.12C1102.31 1509.83 1212.41 1464.27 1290.83 1385C1362.54 1312.13 1398.88 1223.54 1398.88 1121.92C1398.88 1010.3 1353.02 908.679 1266.14 827.852C1187.53 755.088 1084.43 714.966 975.793 714.966H601V1284.25H1166.54V1177H708.278V822.315H975.793C1057.32 822.315 1134.57 852.236 1193.17 906.542C1258.47 967.259 1291.6 1039.73 1291.6 1121.92C1291.6 1194.49 1265.56 1257.73 1214.45 1309.71C1155.85 1368.97 1073.06 1402.87 987.259 1402.87H601V1510.12H987.259C987.259 1510.12 987.94 1510.12 988.328 1510.12Z" fill="currentColor"/>
+    <path d="M1166.54 1176.9V1026.42L1003.68 863.505L841.789 1022.83V1128.62H949.067V1067.71L1003 1014.67L1059.26 1070.92V1176.9H1166.54Z" fill="currentColor"/>
+    <path d="M1291.6 489H601V596.252H1291.6V489Z" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="icon-search" viewBox="0 0 24 24" width="24" height="24">
+    <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M21 21l-4.35-4.35" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="icon-chevron-left" viewBox="0 0 24 24" width="24" height="24">
+    <path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="icon-chevron-right" viewBox="0 0 24 24" width="24" height="24">
+    <path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="icon-chevron-double-left" viewBox="0 0 24 24" width="24" height="24">
+    <path d="M17 18l-6-6 6-6M11 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="icon-chevron-double-right" viewBox="0 0 24 24" width="24" height="24">
+    <path d="M7 6l6 6-6 6M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="icon-download" viewBox="0 0 24 24" width="24" height="24">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="icon-close" viewBox="0 0 24 24" width="24" height="24">
+    <line x1="18" y1="6" x2="6" y2="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="6" y1="6" x2="18" y2="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="icon-user" viewBox="0 0 24 24" width="24" height="24">
+    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="12" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>

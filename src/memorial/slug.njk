@@ -1,0 +1,142 @@
+---
+layout: "layouts/base.njk"
+pagination:
+  data: collections.defenders
+  size: 1
+  alias: defender
+  addAllPagesToCollections: true
+permalink: "/memorial/{{ defender.data.slug }}/"
+---
+<article class="defender-page">
+  <header class="defender-header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Хлібні крихти">
+        <ol class="breadcrumb-list">
+          <li><a href="/" class="breadcrumb-link">Головна</a></li>
+          <li><a href="/memorial/" class="breadcrumb-link">Меморіал</a></li>
+          <li aria-current="page">{{ defender.data.surname }} {{ defender.data.givenName }} {{ defender.data.patronymic }}</li>
+        </ol>
+      </nav>
+
+      <div class="defender-hero">
+        <div class="defender-photo-large">
+          {% if defender.data.photo %}
+          <img src="{{ defender.data.photo }}" alt="" loading="eager">
+          {% else %}
+          <div class="photo-placeholder-large" aria-hidden="true">
+            <svg><use href="/assets/svg/sprite.svg#icon-user"></use></svg>
+          </div>
+          {% endif %}
+        </div>
+
+        <div class="defender-main-info">
+          <h1 class="defender-full-name">
+            {{ defender.data.surname }} {{ defender.data.givenName }} {{ defender.data.patronymic }}
+          </h1>
+
+          <dl class="defender-meta">
+            {% if defender.data.hromada %}
+            <div class="meta-item">
+              <dt class="meta-label">Громада</dt>
+              <dd class="meta-value">{{ defender.data.hromada }}</dd>
+            </div>
+            {% endif %}
+
+            {% if defender.data.locality %}
+            <div class="meta-item">
+              <dt class="meta-label">Місцевість</dt>
+              <dd class="meta-value">{{ defender.data.locality }}</dd>
+            </div>
+            {% endif %}
+
+            {% if defender.data.rank %}
+            <div class="meta-item">
+              <dt class="meta-label">Звання</dt>
+              <dd class="meta-value">{{ defender.data.rank }}</dd>
+            </div>
+            {% endif %}
+
+            {% if defender.data.birthDate %}
+            <div class="meta-item">
+              <dt class="meta-label">Дата народження</dt>
+              <dd class="meta-value">
+                <time datetime="{{ defender.data.birthDate | dateISO }}">{{ defender.data.birthDate | dateUA }}</time>
+              </dd>
+            </div>
+            {% endif %}
+
+            {% if defender.data.deathDate %}
+            <div class="meta-item">
+              <dt class="meta-label">Дата загибелі</dt>
+              <dd class="meta-value">
+                <time datetime="{{ defender.data.deathDate | dateISO }}">{{ defender.data.deathDate | dateUA }}</time>
+              </dd>
+            </div>
+            {% endif %}
+          </dl>
+
+          {% if defender.data.awards %}
+          <div class="defender-awards">
+            <h3 class="awards-title">Нагороди</h3>
+            <p class="awards-list">{{ defender.data.awards }}</p>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="defender-content">
+      <section class="defender-biography" aria-labelledby="bio-heading">
+        <h2 id="bio-heading" class="section-title">Біографія</h2>
+        <div class="biography-text">
+          {{ defender.templateContent | safe }}
+        </div>
+      </section>
+
+      {% if defender.data.burialPlace %}
+      <section class="defender-burial" aria-labelledby="burial-heading">
+        <h2 id="burial-heading" class="section-title">Місце поховання</h2>
+        <p class="burial-text">{{ defender.data.burialPlace }}</p>
+      </section>
+      {% endif %}
+
+      <section class="defender-source" aria-labelledby="source-heading">
+        <h2 id="source-heading" class="section-title">Джерело</h2>
+        <p class="source-text">
+          З книги «Під покровом вічності», сторінки
+          {% if defender.data.bookPageStart == defender.data.bookPageEnd %}
+            {{ defender.data.bookPageStart }}
+          {% else %}
+            {{ defender.data.bookPageStart }}–{{ defender.data.bookPageEnd }}
+          {% endif %}
+        </p>
+      </section>
+
+      <nav class="defender-nav" aria-label="Навігація між захисниками">
+        {% set defendersList = collections.defenders %}
+        {% set currentIndex = -1 %}
+        {% for d in defendersList %}
+          {% if d.data.slug == defender.data.slug %}
+            {% set currentIndex = loop.index0 %}
+          {% endif %}
+        {% endfor %}
+        {% if currentIndex > 0 %}
+        <a href="{{ defendersList[currentIndex - 1].url }}" class="nav-prev" rel="prev">
+          <svg class="icon-prev" aria-hidden="true"><use href="/assets/svg/sprite.svg#icon-chevron-left"></use></svg>
+          <span class="nav-label">Попередній захисник</span>
+          <span class="nav-name">{{ defendersList[currentIndex - 1].data.surname }} {{ defendersList[currentIndex - 1].data.givenName }}</span>
+        </a>
+        {% endif %}
+        {% if currentIndex >= 0 and currentIndex < defendersList.length - 1 %}
+        <a href="{{ defendersList[currentIndex + 1].url }}" class="nav-next" rel="next">
+          <span class="nav-label">Наступний захисник</span>
+          <span class="nav-name">{{ defendersList[currentIndex + 1].data.surname }} {{ defendersList[currentIndex + 1].data.givenName }}</span>
+          <svg class="icon-next" aria-hidden="true"><use href="/assets/svg/sprite.svg#icon-chevron-right"></use></svg>
+        </a>
+        {% endif %}
+      </nav>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,42 @@
+---
+title: "Завантажити книгу"
+description: "Завантаження повної версії меморіальної книги «Під покровом вічності» у форматі PDF."
+layout: "layouts/base.njk"
+---
+
+<section class="hero hero-sm">
+  <div class="container">
+    <h1 class="hero-title">Завантажити книгу</h1>
+    <p class="hero-subtitle">Повна версія меморіальної книги «Під покровом вічності»</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="download-card">
+      <div class="download-info">
+        <h2 class="download-title">«Під покровом вічності»</h2>
+        <p class="download-meta">Меморіальна книга загиблих захисників Березнівської, Малинської та Соснівської територіальних громад</p>
+        <ul class="download-details">
+          <li><strong>Сторінок:</strong> 360</li>
+          <li><strong>Формат:</strong> PDF</li>
+          <li><strong>Розмір:</strong> ~73.6 МБ</li>
+          <li><strong>Мова:</strong> Українська</li>
+        </ul>
+      </div>
+      <div class="download-actions">
+        <a href="{{ metadata.pdfUrl or '#' }}" class="btn btn-primary btn-lg" id="download-link" {% if not metadata.pdfUrl %}disabled{% endif %}>
+          <svg class="btn-icon" aria-hidden="true"><use href="/assets/svg/sprite.svg#icon-download"></use></svg>
+          Завантажити PDF
+        </a>
+        <p class="download-note">Файл розміщений у Cloudflare R2 для швидкого завантаження</p>
+      </div>
+    </div>
+
+    <div class="prose download-info-section">
+      <h2>Важлива інформація</h2>
+      <p>Біографічні тексти в книзі представлені <strong>без змін, скорочень або корекцій</strong> — виключно у вербальному вигляді, як у вихідній меморіальній книзі. Це принципова позиція проєкту: повага до пам'яті кожного захисника вимагає точності передачі його життєпису.</p>
+      <p>Якщо ви бажаєте отримати друковану версію книги або маєте пропозиції щодо доповнення даних, звертайтеся за контактами у розділі <a href="/about/#contacts">«Про проєкт»</a>.</p>
+    </div>
+  </div>
+</section>

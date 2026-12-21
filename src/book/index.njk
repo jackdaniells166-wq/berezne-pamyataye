@@ -1,0 +1,83 @@
+---
+title: "Книга «Під покровом вічності»"
+description: "Інтерактивне читання меморіальної книги про загиблих захисників Березнівської, Малинської та Соснівської територіальних громад."
+layout: "layouts/base.njk"
+---
+
+<section class="hero hero-sm">
+  <div class="container">
+    <h1 class="hero-title">Книга «Під покровом вічності»</h1>
+    <p class="hero-subtitle">Меморіальна книга загиблих захисників</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="book-reader" id="book-reader" role="application" aria-label="Читалка книги">
+      <div class="book-toolbar">
+        <div class="book-nav">
+          <button type="button" class="btn btn-icon" id="btn-first" aria-label="Перша сторінка" disabled>
+            <svg aria-hidden="true"><use href="/assets/svg/sprite.svg#icon-chevron-double-left"></use></svg>
+          </button>
+          <button type="button" class="btn btn-icon" id="btn-prev" aria-label="Попередня сторінка" disabled>
+            <svg aria-hidden="true"><use href="/assets/svg/sprite.svg#icon-chevron-left"></use></svg>
+          </button>
+        </div>
+        <div class="book-page-indicator">
+          <span id="current-page">1</span> / <span id="total-pages">563</span>
+        </div>
+        <div class="book-nav">
+          <button type="button" class="btn btn-icon" id="btn-next" aria-label="Наступна сторінка">
+            <svg aria-hidden="true"><use href="/assets/svg/sprite.svg#icon-chevron-right"></use></svg>
+          </button>
+          <button type="button" class="btn btn-icon" id="btn-last" aria-label="Остання сторінка">
+            <svg aria-hidden="true"><use href="/assets/svg/sprite.svg#icon-chevron-double-right"></use></svg>
+          </button>
+        </div>
+        <div class="book-actions">
+          <button type="button" class="btn btn-secondary" id="btn-download" aria-label="Завантажити PDF">
+            <svg class="btn-icon" aria-hidden="true"><use href="/assets/svg/sprite.svg#icon-download"></use></svg>
+            Завантажити PDF
+          </button>
+        </div>
+      </div>
+
+      <div class="book-viewport" id="book-viewport">
+        <div class="book-spread" id="book-spread">
+          <div class="book-page" id="page-left" data-page="0">
+            <img src="" alt="" class="page-image" loading="lazy">
+          </div>
+          <div class="book-page" id="page-right" data-page="1">
+            <img src="" alt="" class="page-image" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <div class="book-thumbnails" id="book-thumbnails" role="navigation" aria-label="Мініатюри сторінок"></div>
+    </div>
+  </div>
+</section>
+
+<script type="module">
+  import { createBookReader } from '/assets/js/book-reader.js';
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const reader = createBookReader({
+      viewport: document.getElementById('book-viewport'),
+      spread: document.getElementById('book-spread'),
+      pageLeft: document.getElementById('page-left'),
+      pageRight: document.getElementById('page-right'),
+      currentPageEl: document.getElementById('current-page'),
+      totalPagesEl: document.getElementById('total-pages'),
+      btnFirst: document.getElementById('btn-first'),
+      btnPrev: document.getElementById('btn-prev'),
+      btnNext: document.getElementById('btn-next'),
+      btnLast: document.getElementById('btn-last'),
+      btnDownload: document.getElementById('btn-download'),
+      thumbnailsContainer: document.getElementById('book-thumbnails'),
+    });
+
+    // Make reader globally accessible for debugging
+    window.bookReader = reader;
+  });
+</script>

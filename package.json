@@ -2,14 +2,16 @@
   "name": "berezne-pamyataye",
   "version": "1.0.0",
   "description": "Меморіал «Березнівщина пам'ятає» — живий електронний меморіал пам'яті полеглих Захисників",
+  "type": "module",
   "scripts": {
     "dev": "eleventy --serve",
-    "build": "eleventy",
-    "build:prod": "NODE_ENV=production eleventy",
+    "build": "npm run search:index && eleventy",
+    "build:prod": "NODE_ENV=production npm run search:index && eleventy",
     "search:index": "node scripts/build-search-index.js",
     "pdf:extract": "node scripts/parse-pdf.js",
     "cms:proxy": "wrangler dev",
-    "deploy": "wrangler pages deploy _site"
+    "deploy": "wrangler pages deploy _site",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
   },
   "dependencies": {
     "@11ty/eleventy": "^3.0.0",
@@ -18,10 +20,15 @@
     "slugify": "^1.6.6"
   },
   "devDependencies": {
-    "wrangler": "^3.0.0",
+    "@babel/preset-env": "^8.1.5",
+    "jest": "^30.5.2",
+    "pdf-parse": "^2.4.5",
     "pdfjs-dist": "^4.0.0",
-    "sharp": "^0.33.0"
+    "sharp": "^0.33.0",
+    "wrangler": "^3.0.0"
   },
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "private": true
 }

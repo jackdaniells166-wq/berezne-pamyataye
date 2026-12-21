@@ -1,0 +1,153 @@
+---
+title: "Меморіал захисників"
+description: "Пошук та перегляд біографій загиблих захисників Березнівської, Малинської та Соснівської територіальних громад."
+layout: "layouts/base.njk"
+pagination:
+  data: collections.defenders
+  size: 20
+  alias: defenders
+  addAllPagesToCollections: true
+permalink: "/memorial/{% if pagination.pageNumber > 0 %}page-{{ pagination.pageNumber + 1 }}/{% else %}index.html{% endif %}"
+---
+
+<section class="hero hero-sm">
+  <div class="container">
+    <h1 class="hero-title">Меморіал захисників</h1>
+    <p class="hero-subtitle">У вічну пам'ять про воїнів, що віддали життя за Україну</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="memorial-toolbar">
+      <form class="search-form" action="/memorial/" method="get" role="search">
+        <label for="search-input" class="visually-hidden">Пошук захисників</label>
+        <input type="search" id="search-input" name="q" placeholder="Пошук за ім'ям, прізвищем, громадою..." class="search-input" autocomplete="off" value="{{ searchQuery or '' }}">
+        <button type="submit" class="btn btn-primary search-submit">Знайти</button>
+      </form>
+      <div class="filter-group">
+        <label for="hromada-filter" class="visually-hidden">Фільтр за громадою</label>
+        <select id="hromada-filter" name="hromada" class="filter-select">
+          <option value="">Усі громади</option>
+          <option value="Березнівська" {% if hromadaFilter == "Березнівська" %}selected{% endif %}>Березнівська</option>
+          <option value="Малинська" {% if hromadaFilter == "Малинська" %}selected{% endif %}>Малинська</option>
+          <option value="Соснівська" {% if hromadaFilter == "Соснівська" %}selected{% endif %}>Соснівська</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Search results container for client-side search -->
+    <div id="search-results" class="search-results" hidden role="listbox" aria-label="Результати пошуку"></div>
+
+    {% if defenders and defenders.length > 0 %}
+    <div class="defenders-grid" role="list" aria-label="Список захисників">
+      {% for defender in defenders %}
+      <article class="defender-card" role="listitem">
+        <a href="{{ defender.url }}" class="defender-card-link">
+          <div class="defender-photo">
+            {% if defender.photo %}
+            <img src="{{ defender.photo }}" alt="" loading="lazy">
+            {% else %}
+            <div class="photo-placeholder" aria-hidden="true">
+              <svg><use href="/assets/svg/sprite.svg#icon-user"></use></svg>
+            </div>
+            {% endif %}
+          </div>
+          <div class="defender-info">
+            <h3 class="defender-name">{{ defender.data.surname }} {{ defender.data.givenName }} {{ defender.data.patronymic }}</h3>
+            <p class="defender-details">
+              <span class="defender-hromada">{{ defender.data.hromada or '—' }}</span>
+              {% if defender.data.deathDate %}
+              <time class="defender-date" datetime="{{ defender.data.deathDate | dateISO }}">{{ defender.data.deathDate | dateUA }}</time>
+              {% endif %}
+            </p>
+            {% if defender.data.rank %}
+            <p class="defender-rank">{{ defender.data.rank }}</p>
+            {% endif %}
+          </div>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+
+    <nav class="pagination" aria-label="Навігація по сторінках">
+      {% if pagination.href.previous %}
+      <a href="{{ pagination.href.previous }}" class="btn btn-outline pagination-prev">← Попередня</a>
+      {% endif %}
+      <span class="pagination-info">Сторінка {{ pagination.pageNumber }} з {{ pagination.pages.length }}</span>
+      {% if pagination.href.next %}
+      <a href="{{ pagination.href.next }}" class="btn btn-outline pagination-next">Наступна →</a>
+      {% endif %}
+    </nav>
+    {% else %}
+    <div class="empty-state">
+      <p>Захисників не знайдено за вашим запитом.</p>
+      <a href="/memorial/" class="btn btn-primary">Скинути фільтри</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<script type="module">
+  import { SearchUI } from '/assets/js/search.js';
+
+  // Initialize search UI when DOM is ready
+  document.addEventListener('DOMContentLoaded', async () => {
+    const searchInput = document.getElementById('search-input');
+    const searchResults = document.getElementById('search-results');
+    const defendersGrid = document.querySelector('.defenders-grid');
+    const pagination = document.querySelector('.pagination');
+    const emptyState = document.querySelector('.empty-state');
+
+    if (!searchInput || !searchResults) return;
+
+    try {
+      // Load search index
+      const response = await fetch('/assets/search.json');
+      if (!response.ok) throw new Error('Failed to load search index');
+
+      // loadJSON expects a JSON *string*, and options are NOT serialized in
+      // the index — pass the same tokenize/processTerm used at build time so
+      // query terms get diacritic-folded client-side.
+      const indexJSON = await response.text();
+      const { loadSearchIndex } = await import('/assets/js/search.js');
+      const index = await loadSearchIndex(indexJSON);
+
+      // Initialize SearchUI
+      const searchUI = new SearchUI(index, searchResults, { input: searchInput });
+
+      // Override selectCurrent to update UI instead of navigating
+      const originalSelectCurrent = searchUI.selectCurrent.bind(searchUI);
+      searchUI.selectCurrent = function() {
+        if (this.selectedIndex >= 0 && this.selectedIndex < this.currentResults.length) {
+          const result = this.currentResults[this.selectedIndex];
+          window.location.href = `/memorial/${result.slug}/`;
+        }
+      };
+
+      // Hide grid when searching, show when cleared
+      const originalSearch = searchUI.search.bind(searchUI);
+      searchUI.search = function(query) {
+        originalSearch(query);
+        if (query && query.length >= 1) {
+          if (defendersGrid) defendersGrid.style.display = 'none';
+          if (pagination) pagination.style.display = 'none';
+          if (emptyState) emptyState.style.display = 'none';
+        } else {
+          if (defendersGrid) defendersGrid.style.display = '';
+          if (pagination) pagination.style.display = '';
+        }
+      };
+
+      const originalClear = searchUI.clear.bind(searchUI);
+      searchUI.clear = function() {
+        originalClear();
+        if (defendersGrid) defendersGrid.style.display = '';
+        if (pagination) pagination.style.display = '';
+      };
+
+    } catch (error) {
+      console.error('Failed to initialize search:', error);
+    }
+  });
+</script>
