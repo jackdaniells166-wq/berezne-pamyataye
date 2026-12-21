@@ -9,3 +9,4 @@ extracted_images/
 *.pdf
 defenders.json
 search.json
+.claude/

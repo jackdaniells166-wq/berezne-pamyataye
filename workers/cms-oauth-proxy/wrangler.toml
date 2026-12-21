@@ -3,6 +3,9 @@ main = "../cms-oauth-proxy.js"
 compatibility_date = "2024-12-01"
 
 [vars]
-GITHUB_CLIENT_ID = "GITHUB_CLIENT_ID"
-GITHUB_CLIENT_SECRET = "GITHUB_CLIENT_SECRET"
-JWT_SECRET = "JWT_SECRET"
+# Публічний ID OAuth-додатку GitHub (заміниш після створення GitHub OAuth App)
+GITHUB_CLIENT_ID = "REPLACE_WITH_GITHUB_CLIENT_ID"
+
+# Секрети задавати ТІЛЬКИ через CLI (не в цьому файлі):
+# npx wrangler secret put GITHUB_CLIENT_SECRET --config workers/cms-oauth-proxy/wrangler.toml
+# npx wrangler secret put JWT_SECRET --config workers/cms-oauth-proxy/wrangler.toml

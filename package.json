@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "eleventy --serve",
     "build": "npm run search:index && eleventy",
-    "build:prod": "NODE_ENV=production npm run search:index && eleventy",
+    "build:prod": "npm run search:index && NODE_ENV=production eleventy",
     "search:index": "node scripts/build-search-index.js",
     "pdf:extract": "node scripts/parse-pdf.js",
     "cms:proxy": "wrangler dev",
