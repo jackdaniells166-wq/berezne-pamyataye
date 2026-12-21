@@ -12,8 +12,17 @@
   {% endif %}
 
   <link rel="preconnect" href="{{ metadata.url }}">
-  <link rel="preload" as="style" href="/assets/css/main.css">
-  <link rel="stylesheet" href="/assets/css/main.css">
+  <style>
+    {% if env.NODE_ENV == 'production' %}
+      {{ "/src/assets/css/critical/base.css" | inlineCss | safe }}
+    {% endif %}
+  </style>
+  {% if env.NODE_ENV !== 'production' %}
+    <link rel="stylesheet" href="/assets/css/main.css">
+  {% else %}
+    <link rel="stylesheet" href="/assets/css/main.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="/assets/css/main.css"></noscript>
+  {% endif %}
 
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/Manrope-Regular.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/Manrope-SemiBold.woff2">

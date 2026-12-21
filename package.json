@@ -15,12 +15,13 @@
   },
   "dependencies": {
     "@11ty/eleventy": "^3.0.0",
-    "@11ty/eleventy-img": "^4.0.0",
     "minisearch": "^6.3.0",
     "slugify": "^1.6.6"
   },
   "devDependencies": {
+    "@11ty/eleventy-img": "^7.1.1",
     "@babel/preset-env": "^8.1.5",
+    "html-minifier-terser": "^7.2.0",
     "jest": "^30.5.2",
     "pdf-parse": "^2.4.5",
     "pdfjs-dist": "^4.0.0",
