@@ -1,96 +1,114 @@
 # Березнівщина пам'ятає — Меморіал полеглих Захисників
 
-Живий електронний меморіал пам'яті полеглих Захисників і Захисниць України з Березнівської, Малинської та Соснівської територіальних громад.
+Живий електронний меморіал пам'яті полеглих Захисників і Захисниць України з Березнівської, Малинської та Соснівської територіальних громад Рівненської області.
 
 ## Опис проєкту
 
-Сайт створено на основі книги **«Під покровом вічності. Полеглі за незалежність України в російсько-українській війні. 2014–2025 роки. Книга перша»** (упорядниця Алла Семенчук, редактор Борис Боровець).
+Сайт створено на основі книги **«Під покровом вічності. Полеглі за незалежність України в російсько-українській війні. 2014–2025 роки. Книга перша»** (упорядниця Алла Семенчук, редактор Борис Боровець; «Волинські обереги», Рівне, 2026; ISBN 978-617-8624-70-5).
 
-- **Меморіал**: індивідуальні сторінки кожного захисника з біографією, фото, датами життя
-- **Читалка книги**: повноекранний перегляд 360 сторінок книги з пошуком, зумом, свайпами
-- **Пошук**: клієнтський пошук по біографіях та тексту книги (MiniSearch, ~1.2 МБ індекс)
-- **CMS**: Decap CMS для додавання нових імен (планується ~50 після запуску)
-- **PDF**: завантаження повної книги (73.6 МБ) через Cloudflare R2
+- **Меморіал (`/memorial/`)**: 180 індивідуальних сторінок захисників (`/memorial/<slug>/`) із пагінацією (20 на сторінку, 9 сторінок) та клієнтським пошуком.
+- **Читалка книги (`/book/`)**: перегляд сканів сторінок (`pdf-images/`, 563 зображення) з hash-маршрутизацією `#N`, клавіатурною навігацією, свайпами, зумом та збереженням останньої сторінки у `localStorage`.
+- **Пошук**: клієнтський пошук на базі MiniSearch із фолдінгом української діакритики (`і`/`ї` → `и`, `є` → `е`, `ґ` → `г`); індекс `src/assets/search.json` (~94 КБ).
+- **CMS (`/admin/`)**: Decap CMS v3 (GitHub backend через Cloudflare Worker OAuth proxy `workers/cms-oauth-proxy.js`).
+- **PDF (`/download/`)**: роздача повної книги (`1.pdf`, ~71 МБ) через Cloudflare R2 і Worker `workers/r2-pdf-proxy.js` (`/api/pdf/download`, `/api/pdf/stream`).
 
 ## Технологічний стек
 
-- **Eleventy v3** — статичний генератор сайту
-- **Decap CMS v3** — Git-базований CMS (GitHub OAuth через Cloudflare Worker)
-- **Cloudflare Pages + Workers + R2** — хостинг, серверлесс-функції, зберігання PDF
-- **MiniSearch** — клієнтський пошук з підтримкою діакритики (ґ→г)
+- **Eleventy v3** (`eleventy.config.cjs`) — статичний генератор сайту
+- **Decap CMS v3** — Git-базована CMS
+- **Cloudflare Pages + Workers + R2** — хостинг, OAuth proxy, R2 PDF proxy
+- **MiniSearch** — клієнтський пошук (саморозміщений vendor-бандл)
+- **CleanCSS / html-minifier-terser** — бандлінг та мініфікація CSS/HTML у prod-збірці
 - **Manrope (WOFF2)** — саморозміщені шрифти (ExtraBold 800, SemiBold 600, Regular 400)
-- **Vanilla HTML/CSS/JS** — mobile-first, без фреймворків, warm paper естетика
+- **Jest** — юніт-тести пошуку та hash-роутингу читалки
 
 ## Команди
 
 ```bash
-# Встановлення залежностей
-npm install
+# Встановлення залежностей (для CI / Cloudflare Pages)
+npm ci
 
-# Розробка (з live reload)
+# Локальна розробка (з live reload)
 npm run dev
 
-# Збірка для продакшну
-npm run build:prod
-
-# Індексація пошуку
+# Збірка пошукового індексу
 npm run search:index
 
-# Деплой на Cloudflare Pages (потрібен wrangler login)
-npm run deploy
+# Звичайна збірка
+npm run build
 
-# Запуск CMS OAuth proxy локально
+# Продакшн-збірка (індекс + NODE_ENV=production eleventy + scripts/minify-css.js)
+npm run build:prod
+
+# Юніт-тести (Jest)
+npm test
+
+# Статична QA/a11y перевірка всіх 194 сторінок і ключових асетів
+node scripts/qa-check.js
+
+# Локальний запуск CMS OAuth proxy
 npm run cms:proxy
+
+# Ручний деплой на Cloudflare Pages (потрібен wrangler login)
+npm run deploy
 ```
 
 ## Структура проєкту
 
-```
+```text
 ├── src/
-│   ├── _data/           # Глобальні дані (site.json)
-│   ├── _includes/       # Нунджакс шаблони (layouts, partials)
+│   ├── _data/               # Глобальні дані (site.json, metadata.json)
+│   ├── _headers             # Заголовки безпеки та кешування для Cloudflare Pages
+│   ├── _includes/           # Nunjucks шаблони (layouts/base.njk, partials/)
+│   ├── about/               # Сторінка «Про проєкт»
+│   ├── admin/               # Decap CMS (index.html, config.yml)
 │   ├── assets/
-│   │   ├── css/         # tokens.css, base.css, components.css, layouts.css
-│   │   ├── js/          # book-reader.js, search.js, main.js
-│   │   └── svg/         # SVG спрайт з логотипами
-│   ├── content/
-│   │   └── defenders/   # Markdown файли захисників (одна сторінка = один файл)
-│   └── fonts/           # Manrope WOFF2 шрифти
-├── public/              # Статичні файли (копіюються як є)
-│   ├── admin/           # Decap CMS entry point
-│   └── pages/           # Зображення сторінок книги (s/ та l/)
-├── scripts/             # Скрипти збірки (parse-pdf.js, build-search-index.js, etc.)
-├── workers/             # Cloudflare Workers (CMS OAuth, PDF download)
-├── .eleventy.js         # Конфігурація Eleventy
-├── wrangler.toml        # Конфігурація Cloudflare
+│   │   ├── css/             # tokens.css, base.css, components.css, layouts.css, main.css, critical/
+│   │   ├── js/              # main.js, search.js, book-reader.js, vendor/minisearch.js
+│   │   ├── search.json      # Згенерований MiniSearch-індекс (~94 КБ)
+│   │   └── svg/             # sprite.svg
+│   ├── book/                # Сторінка читалки книги
+│   ├── content/defenders/   # 180 Markdown-біографій + defenders.11tydata.json (permalink: false)
+│   ├── download/            # Сторінка завантаження PDF
+│   ├── fonts/               # Manrope WOFF2 шрифти
+│   ├── memorial/            # Список захисників (пагінація) і шаблон сторінки захисника
+│   ├── 404.njk
+│   └── index.njk
+├── pdf-images/              # 563 зображення сторінок книги (не в Git)
+├── scripts/                 # build-search-index.js, minify-css.js, parse-pdf.js, qa-check.js
+├── test/                    # Jest-тести (search-index, search-ui, book-reader-hash)
+├── workers/
+│   ├── cms-oauth-proxy.js   # Popup OAuth proxy для Decap CMS (CSRF state, origin allowlist)
+│   ├── cms-oauth-proxy/wrangler.toml
+│   ├── r2-pdf-proxy.js      # R2 proxy для завантаження/стрімінгу PDF (HEAD, Range)
+│   └── r2-pdf-proxy/wrangler.toml
+├── .github/workflows/pages.yml
+├── eleventy.config.cjs
+├── wrangler.toml
+├── CMS_INSTRUCTIONS.md
+├── TESTING.md
+├── DEPLOYMENT.md
 └── package.json
 ```
 
 ## Брендбук
 
 Кольори (пропорції 50/30/15/5):
-- **Forest #02534D** (50%) — основний
-- **Warmth #FF9A00** (30%) — акцент
-- **Water #95CBC6** (15%) — допоміжний
-- **White #FFFFFF** (5%) — фон
+- **Forest `#02534D`** (50%) — основний
+- **Warmth `#FF9A00`** (30%) — акцент
+- **Water `#95CBC6`** (15%) — допоміжний
+- **White `#FFFFFF`** (5%) — фон
 
-Типографіка: **Manrope** (ExtraBold 800, SemiBold 600, Regular 400), саморозміщені WOFF2.
+Типографіка: **Manrope** (ExtraBold 800, SemiBold 600, Regular 400), саморозміщені WOFF2 у `/fonts/`.
 
-## Доступність
+## Деплой та документація
 
-- WCAG 2.1 AA
-- 44px touch targets
-- `prefers-reduced-motion` підтримка
-- Клавіатурна навігація
-- Screen reader сумісність (NVDA, VoiceOver)
-
-## Деплой
-
-1. Push в `main` гілку → GitHub Actions збирає та деплоїть на Cloudflare Pages
-2. Preview деплої для PR
-3. Custom domain налаштовується в Cloudflare Pages dashboard
+- Push у гілку `master` запускає [pages.yml](.github/workflows/pages.yml) (збірка `npm run build:prod` і деплой `_site/` на Cloudflare Pages).
+- Детальний чекліст запуску в хмарі — у [DEPLOYMENT.md](DEPLOYMENT.md).
+- Інструкція для редактора CMS — у [CMS_INSTRUCTIONS.md](CMS_INSTRUCTIONS.md).
+- Чекліст тестування та доступності — у [TESTING.md](TESTING.md).
 
 ## Ліцензія
 
-Біографічні матеріали — власність родин та Березнівської міської ради.
+Біографічні матеріали — власність родин та Березнівської міської ради. Текст біографій публікується дослівно без змін і скорочень.
 Код сайту — MIT.
