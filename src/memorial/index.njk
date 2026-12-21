@@ -74,7 +74,7 @@ permalink: "/memorial/{% if pagination.pageNumber > 0 %}page-{{ pagination.pageN
       {% if pagination.href.previous %}
       <a href="{{ pagination.href.previous }}" class="btn btn-outline pagination-prev">← Попередня</a>
       {% endif %}
-      <span class="pagination-info">Сторінка {{ pagination.pageNumber }} з {{ pagination.pages.length }}</span>
+      <span class="pagination-info">Сторінка {{ pagination.pageNumber + 1 }} з {{ pagination.pages.length }}</span>
       {% if pagination.href.next %}
       <a href="{{ pagination.href.next }}" class="btn btn-outline pagination-next">Наступна →</a>
       {% endif %}
