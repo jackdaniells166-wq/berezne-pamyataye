@@ -5,7 +5,8 @@ compatibility_date = "2024-12-01"
 [vars]
 # Публічний ID OAuth-додатку GitHub (заміниш після створення GitHub OAuth App)
 GITHUB_CLIENT_ID = "REPLACE_WITH_GITHUB_CLIENT_ID"
+# Дозволені origins для Decap CMS popup postMessage і CORS (через кому)
+ALLOWED_ORIGINS = "https://berezne-pamyataye.pages.dev"
 
 # Секрети задавати ТІЛЬКИ через CLI (не в цьому файлі):
 # npx wrangler secret put GITHUB_CLIENT_SECRET --config workers/cms-oauth-proxy/wrangler.toml
-# npx wrangler secret put JWT_SECRET --config workers/cms-oauth-proxy/wrangler.toml

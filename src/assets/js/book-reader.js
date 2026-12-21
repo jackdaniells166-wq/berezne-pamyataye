@@ -454,7 +454,8 @@ export class BookReader {
 
   downloadPDF() {
     // Navigate to the download endpoint
-    window.location.href = '/api/pdf/download';
+    const pdfUrl = this.btnDownload?.dataset?.pdfUrl || '/api/pdf/download';
+    window.location.href = pdfUrl;
   }
 }
 

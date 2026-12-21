@@ -35,7 +35,7 @@ layout: "layouts/base.njk"
           </button>
         </div>
         <div class="book-actions">
-          <button type="button" class="btn btn-secondary" id="btn-download" aria-label="Завантажити PDF">
+          <button type="button" class="btn btn-secondary" id="btn-download" data-pdf-url="{{ metadata.pdfUrl }}" aria-label="Завантажити PDF">
             <svg class="btn-icon" aria-hidden="true"><use href="/assets/svg/sprite.svg#icon-download"></use></svg>
             Завантажити PDF
           </button>
