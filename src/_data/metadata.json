@@ -3,5 +3,5 @@
   "siteDescription": "Меморіальний проєкт у пам'ять про загиблих захисників Березнівської, Малинської та Соснівської територіальних громад. Книга «Під покровом вічності».",
   "url": "https://berezne-pamyataye.pages.dev",
   "year": 2026,
-  "pdfUrl": "/api/pdf/download"
+  "pdfUrl": "https://github.com/jackdaniells166-wq/berezne-pamyataye/releases/download/book-v1/pid-pokrovom-vichnosti.pdf"
 }
