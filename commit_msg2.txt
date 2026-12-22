@@ -1,0 +1,6 @@
+fix: update PDF images for book reader with high-quality versions
+
+Copied 360 high-quality PDF page images (150 DPI) to root pdf-images/ directory
+for Eleventy passthrough copy. Previous images were low quality (1st extraction).
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
