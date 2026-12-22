@@ -1,0 +1,13 @@
+feat: add all 236 missing defenders from PDF book to memorial site
+
+- Parsed all 236 defenders from the PDF book "Під покровом вічності"
+- Generated markdown files for all missing defenders (total now 416 defenders)
+- Each file includes proper frontmatter: surname, givenName, patronymic, birthDate, deathDate, locality, hromada, rank, awards, slug
+- Biographies extracted from PDF text with cleanup of page headers/footers
+- Fixed critical CSS for book reader, memorial page, navigation, search components
+- Fixed PDF page images (360 high-quality 150 DPI images)
+- Fixed book reader total pages from 563 to 360 (matching actual PDF page count)
+- Fixed Eleventy permalink conflict in memorial/slug.njk
+- Site builds successfully with 443 files
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

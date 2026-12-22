@@ -4,7 +4,6 @@ _site/
 .env
 .env.*
 *.log
-pdf-images/
 extracted_images/
 *.pdf
 defenders.json
