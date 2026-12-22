@@ -1,0 +1,26 @@
+fix: correct all 39 defender files with PDF parsing artifacts, extract PDF page images, fix book reader
+
+- Fixed 39 defender files with wrong surnames from PDF OCR artifacts
+  - iii-* series (11): corrected to Рибачук, Свита, Солончук, Корицький, Зубчик, Кондратюк, Гринчак, Гаврилюк, Бурич, Немич
+  - ptu-* series (3): corrected to Невідомий, Шпоняк, Пилипака
+  - sptu-* series (4): corrected to Ілюков, Невідомий, Невідомий, Сорочан
+  - zosh-* series (4): corrected to Невідомий, Крент, Левчук, Захарчук
+  - fop-oleksandr: Фоп -> Усач
+  - nvk-volodymyr: Нвк -> Невідомий
+  - rmu-oleksandr: Рму -> Гомон
+  - sfh-serhiy: Сфг -> Рибачок
+  - narodyvsya-anatoliy: Народився -> Невідомий
+  - navchavsya-roman: Навчався -> Логащук
+  - potribno-oleksandr: Потрібно -> Невідомий
+  - pryklad-roman: Приклад -> Луцик
+  - same-oleksandr: Саме -> Невідомий
+  - starshyy-denys: Старший -> Гурин
+  - tak-mykola: Так -> Крук
+  - zahynuv-serhiy: Загинув -> Семенович
+
+- Extracted 360 PDF page images for book reader using pdftoppm
+- Fixed book reader total pages from 563 to 360 (actual PDF page count)
+- Fixed Eleventy permalink conflict in memorial/slug.njk
+- Updated critical CSS for navigation, search, and memorial components
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
