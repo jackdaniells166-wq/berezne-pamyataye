@@ -23,6 +23,7 @@
     "@babel/preset-env": "^8.1.5",
     "clean-css": "^5.3.3",
     "glob": "^15.0.9",
+    "gray-matter": "^4.0.3",
     "html-minifier-terser": "^7.2.0",
     "jest": "^30.5.2",
     "pdf-parse": "^2.4.5",

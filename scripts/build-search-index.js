@@ -7,6 +7,7 @@ import MiniSearch from 'minisearch';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import matter from 'gray-matter';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -42,6 +43,47 @@ function tokenize(text) {
 }
 
 /**
+ * Load defenders from markdown files (same as Eleventy collection)
+ * @param {string} contentDir - Path to defenders content directory
+ * @returns {Array<Object>} Array of defender objects
+ */
+function loadDefendersFromFiles(contentDir) {
+  const files = fs.readdirSync(contentDir).filter(f => f.endsWith('.md'));
+  const defenders = [];
+
+  for (const file of files) {
+    const filePath = path.join(contentDir, file);
+    const content = fs.readFileSync(filePath, 'utf-8');
+    const { data } = matter(content);
+
+    // Generate slug from filename (same as Eleventy)
+    const slug = file.replace(/\.md$/, '');
+
+    // Build defender object with all needed fields
+    defenders.push({
+      slug,
+      surname: data.surname || '',
+      givenName: data.givenName || '',
+      patronymic: data.patronymic || '',
+      name: [data.surname, data.givenName, data.patronymic].filter(Boolean).join(' '),
+      rank: data.rank || '',
+      locality: data.locality || '',
+      hromada: data.hromada || '',
+      birthDate: data.birthDate || '',
+      deathDate: data.deathDate || '',
+      awards: data.awards || [],
+      burialPlace: data.burialPlace || '',
+      bookPageStart: data.bookPageStart || null,
+      bookPageEnd: data.bookPageEnd || null,
+      photo: data.photo || '',
+      body: data.body || data.biography || ''
+    });
+  }
+
+  return defenders;
+}
+
+/**
  * Build search index from defenders array
  * @param {Array<Object>} defenders - Array of defender objects
  * @returns {MiniSearch} MiniSearch index instance
@@ -69,21 +111,29 @@ export function buildIndex(defenders) {
 }
 
 /**
- * Build search index from defenders.json and save to output files
+ * Build search index from defenders content files and save to output files
  * @param {Object} options - Options object
- * @param {string} options.inputPath - Path to defenders.json
+ * @param {string} options.contentDir - Path to defenders content directory
  * @param {string} options.outputPath - Path to save search.json (production)
  * @param {string} options.devOutputPath - Path to save search.json (development)
+ * @param {string} options.defendersJsonPath - Optional path to save defenders.json
  */
 export async function buildSearchIndex(options = {}) {
   const {
-    inputPath = path.resolve(__dirname, '../defenders.json'),
+    contentDir = path.resolve(__dirname, '../src/content/defenders'),
     outputPath = path.resolve(__dirname, '../_site/assets/search.json'),
-    devOutputPath = path.resolve(__dirname, '../src/assets/search.json')
+    devOutputPath = path.resolve(__dirname, '../src/assets/search.json'),
+    defendersJsonPath = path.resolve(__dirname, '../defenders.json')
   } = options;
 
-  // Read defenders data
-  const defendersData = JSON.parse(fs.readFileSync(inputPath, 'utf-8'));
+  // Load defenders from markdown files
+  const defendersData = loadDefendersFromFiles(contentDir);
+
+  // Optionally save defenders.json for other uses
+  if (defendersJsonPath) {
+    fs.writeFileSync(defendersJsonPath, JSON.stringify(defendersData, null, 2));
+    console.log(`Defenders data written to ${defendersJsonPath} (${defendersData.length} records)`);
+  }
 
   // Build index
   const index = buildIndex(defendersData);
