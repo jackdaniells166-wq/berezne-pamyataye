@@ -1,26 +1,25 @@
 #!/usr/bin/env python3
-import json
 
-with open("/home/daniel-s/site/defenders.json", "r", encoding="utf-8") as f:
-    data = json.load(f)
+import os
+import yaml
 
-slugs = [d['slug'] for d in data]
-print("Total:", len(slugs))
+defenders_dir = "/home/daniel-s/site/src/content/defenders/"
+files = os.listdir(defenders_dir)
 
-# Check for problematic slugs
-for slug in slugs:
-    if not slug or slug == 'index' or 'index' in slug.lower():
-        print(f"PROBLEMATIC: '{slug}'")
+slugs = {}
+for f in files:
+    if f.endswith('.md'):
+        filepath = os.path.join(defenders_dir, f)
+        with open(filepath, 'r', encoding='utf-8') as fp:
+            content = fp.read()
+        if content.startswith('---'):
+            parts = content.split('---', 2)
+            if len(parts) >= 3:
+                fm = yaml.safe_load(parts[1])
+                slug = fm.get('slug', '')
+                if slug in slugs:
+                    print(f"DUPLICATE SLUG: {slug} - {f} and {slugs[slug]}")
+                else:
+                    slugs[slug] = f
 
-# Check for duplicates
-from collections import Counter
-dupes = [k for k, v in Counter(slugs).items() if v > 1]
-print("Duplicates:", dupes)
-
-# Check the memorial index.njk permalink
-print("\nMemorial index permalink generates:")
-for i in range(10):
-    if i == 0:
-        print("  /memorial/index.html")
-    else:
-        print(f"  /memorial/page-{i+1}/")
+print(f"Total unique slugs: {len(slugs)}")
