@@ -17,27 +17,6 @@ layout: "layouts/base.njk"
     <p class="hero__subtitle">Книга «Під покровом вічності»</p>
     <p class="hero__description">Присвячується загиблим захисникам Березнівської, Малинської та Соснівської територіальних громад Рівненської області, які віддали життя за незалежність України.</p>
 
-    <!-- Hero Search Form -->
-    <form class="hero__search search-form" action="/memorial/" method="get" role="search">
-      <label for="hero-search" class="visually-hidden">Пошук захисника</label>
-      <input
-        type="search"
-        id="hero-search"
-        name="q"
-        placeholder="Прізвище, ім'я, громада, військове звання або підрозділ..."
-        class="form-input search-form__input"
-        autocomplete="off"
-        aria-autocomplete="list"
-      >
-      <button type="submit" class="btn btn--primary search-form__submit">
-        <svg class="btn__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        Знайти воїна
-      </button>
-    </form>
-
     <!-- Hero Actions -->
     <div class="hero__actions">
       <a href="/memorial/" class="btn btn--outline-light btn--lg">Меморіал захисників</a>
@@ -130,103 +109,27 @@ layout: "layouts/base.njk"
               <line x1="12" y1="15" x2="12" y2="3"></line>
             </svg>
           </a>
-        </div      </article>
-
-      <!-- Card 3: About -->
-      <article class="card">
-        <div class="card__inner">
-          <svg class="card__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="12" y1="16" x2="12" y2="12"></line>
-            <line x1="12" y1="8" x2="12.01" y2="8"></line>
-          </svg>
-          <h3 class="card__title">Про проєкт та джерела</h3>
-          <p class="card__text">Історія створення меморіалу, методологія збору даних, архівні джерела та контакти для родин захисників.</p>
-          <a href="/about/" class="card__link">
-            Читати про проєкт
-            <svg class="btn__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
         </div>
       </article>
+
+      <!-- Card 3: Empty placeholder for visual balance -->
+      <div style="visibility: hidden;">
+        <article class="card">
+          <div class="card__inner">
+            <svg class="card__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <h3 class="card__title">&nbsp;</h3>
+            <p class="card__text">&nbsp;</p>
+            <a href="#" class="card__link" style="pointer-events: none;">&nbsp;</a>
+          </div>
+        </article>
+      </div>
     </div>
   </div>
 </section>
-
-<!-- FEATURED DEFENDERS -->
-<section class="section tile tile--cream" aria-labelledby="featured-title">
-  <div class="container">
-    <header class="section-header">
-      <h2 class="section-header__title" id="featured-title">Вічна пам'ять героям · Березнівщина пам'ятає</h2>
-      <p class="section-header__description">Декілька історій із меморіалу — кожне життя, що змінило історію</p>
-    </header>
-
-    <div class="grid-auto" id="featured-defenders">
-      <!-- Populated by JavaScript from defenders collection -->
-    </div>
-
-    <div class="text-center mt-8">
-      <a href="/memorial/" class="btn btn--outline btn--lg">Увесь меморіал захисників</a>
-    </div>
-  </div>
-</section>
-
-<!-- Inline script to populate featured defenders -->
-<script>
-document.addEventListener('DOMContentLoaded', async () => {
-  const container = document.getElementById('featured-defenders');
-  if (!container) return;
-
-  try {
-    const response = await fetch('/assets/search.json');
-    if (!response.ok) throw new Error('Failed to load');
-    const data = await response.json();
-
-    // Filter defenders with valid data and photos first
-    const withPhotos = data.filter(d => d.photo && d.surname && d.givenName);
-    const withoutPhotos = data.filter(d => !d.photo && d.surname && d.givenName);
-    const allValid = [...withPhotos, ...withoutPhotos];
-
-    // Take first 4
-    const featured = allValid.slice(0, 4);
-
-    featured.forEach(defender => {
-      const card = document.createElement('article');
-      card.className = 'memorial-card';
-      card.innerHTML = `
-        <a href="/memorial/${defender.slug}/" class="memorial-card__link-wrapper" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; height: 100%;">
-          <div class="memorial-card__image">
-            ${defender.photo
-              ? `<img src="${defender.photo}" alt="" loading="lazy">`
-              : `<div class="memorial-card__placeholder" aria-hidden="true">
-                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                     <circle cx="12" cy="7" r="4"></circle>
-                   </svg>
-                   <span>Фото відсутнє</span>
-                 </div>`
-            }
-          </div>
-          <div class="memorial-card__content">
-            <h3 class="memorial-card__name">${defender.surname} ${defender.givenName} ${defender.patronymic || ''}</h3>
-            <div class="memorial-card__meta">
-              <span class="memorial-card__hromada">${defender.hromada || '—'}</span>
-              ${defender.deathDate ? `<time class="memorial-card__date" datetime="${defender.deathDate}">${new Date(defender.deathDate).toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric' })}</time>` : ''}
-            </div>
-            ${defender.rank ? `<p class="memorial-card__rank">${defender.rank}</p>` : ''}
-          </div>
-        </a>
-      `;
-      container.appendChild(card);
-    });
-  } catch (error) {
-    console.error('Failed to load featured defenders:', error);
-    container.innerHTML = '<p class="text-muted" style="grid-column: 1/-1; text-align: center; padding: var(--space-8);">Не вдалося завантажити обраних захисників</p>';
-  }
-});
-</script>
 """
 
 with open('/home/daniel-s/site/src/index.njk', 'w') as f:
