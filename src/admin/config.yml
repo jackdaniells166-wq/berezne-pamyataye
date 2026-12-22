@@ -20,9 +20,11 @@ collections:
     label: "Захисники"
     folder: "src/content/defenders"
     create: true
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    slug: "{{fields.surname}}-{{fields.givenName}}-{{fields.patronymic}}"
     fields:
-      - {label: "Прізвище Ім'я По батькові", name: "name", widget: "string", required: true}
+      - {label: "Прізвище", name: "surname", widget: "string", required: true}
+      - {label: "Ім'я", name: "givenName", widget: "string", required: true}
+      - {label: "По батькові", name: "patronymic", widget: "string", required: false}
       - {label: "Звання", name: "rank", widget: "string", required: false}
       - {label: "Населений пункт", name: "locality", widget: "string", required: false}
       - {label: "Громада", name: "hromada", widget: "select", options: ["Березнівська", "Малинська", "Соснівська"], required: true}
@@ -30,9 +32,10 @@ collections:
       - {label: "Дата загибелі (DD-MM-YYYY)", name: "deathDate", widget: "string", required: false, pattern: ['\\d{2}-\\d{2}-\\d{4}', 'Формат: DD-MM-YYYY']}
       - {label: "Нагороди", name: "awards", widget: "list", required: false}
       - {label: "Місце поховання", name: "burialPlace", widget: "string", required: false}
-      - {label: "Біографія (текст книги — НЕ змінювати!)", name: "biography", widget: "markdown", required: true}
+      - {label: "Біографія (текст книги — НЕ змінювати!)", name: "body", widget: "markdown", required: true}
       - {label: "Фото", name: "photo", widget: "image", required: false}
-      - {label: "Сторінки книги", name: "bookPages", widget: "list", required: false}
+      - {label: "Сторінка книги (початок)", name: "bookPageStart", widget: "number", required: false, min: 1}
+      - {label: "Сторінка книги (кінець)", name: "bookPageEnd", widget: "number", required: false, min: 1}
       - {label: "Slug (автогенерується)", name: "slug", widget: "string", required: false}
 
 site_url: https://berezne-pamyataye.pages.dev

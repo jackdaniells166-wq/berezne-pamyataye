@@ -10,13 +10,13 @@
 - **Читалка книги (`/book/`)**: перегляд сканів сторінок (`pdf-images/`, 563 зображення) з hash-маршрутизацією `#N`, клавіатурною навігацією, свайпами, зумом та збереженням останньої сторінки у `localStorage`.
 - **Пошук**: клієнтський пошук на базі MiniSearch із фолдінгом української діакритики (`і`/`ї` → `и`, `є` → `е`, `ґ` → `г`); індекс `src/assets/search.json` (~94 КБ).
 - **CMS (`/admin/`)**: Decap CMS v3 (GitHub backend через Cloudflare Worker OAuth proxy `workers/cms-oauth-proxy.js`).
-- **PDF (`/download/`)**: роздача повної книги (`1.pdf`, ~71 МБ) через Cloudflare R2 і Worker `workers/r2-pdf-proxy.js` (`/api/pdf/download`, `/api/pdf/stream`).
+- **PDF (`/download/`)**: роздача повної книги через GitHub Releases (тег `book-v1`, ~71 МБ): `https://github.com/jackdaniells166-wq/berezne-pamyataye/releases/download/book-v1/pid-pokrovom-vichnosti.pdf`.
 
 ## Технологічний стек
 
 - **Eleventy v3** (`eleventy.config.cjs`) — статичний генератор сайту
 - **Decap CMS v3** — Git-базована CMS
-- **Cloudflare Pages + Workers + R2** — хостинг, OAuth proxy, R2 PDF proxy
+- **Cloudflare Pages (Direct Upload) + Workers** — хостинг, OAuth proxy (`cms-oauth-proxy`); `r2-pdf-proxy` — legacy/неактивний
 - **MiniSearch** — клієнтський пошук (саморозміщений vendor-бандл)
 - **CleanCSS / html-minifier-terser** — бандлінг та мініфікація CSS/HTML у prod-збірці
 - **Manrope (WOFF2)** — саморозміщені шрифти (ExtraBold 800, SemiBold 600, Regular 400)
@@ -80,7 +80,7 @@ npm run deploy
 ├── workers/
 │   ├── cms-oauth-proxy.js   # Popup OAuth proxy для Decap CMS (CSRF state, origin allowlist)
 │   ├── cms-oauth-proxy/wrangler.toml
-│   ├── r2-pdf-proxy.js      # R2 proxy для завантаження/стрімінгу PDF (HEAD, Range)
+│   ├── r2-pdf-proxy.js      # R2 proxy для завантаження/стрімінгу PDF (HEAD, Range) — legacy/неактивний
 │   └── r2-pdf-proxy/wrangler.toml
 ├── .github/workflows/pages.yml
 ├── eleventy.config.cjs

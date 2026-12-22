@@ -3,7 +3,7 @@
  * Handles hash routing (#N), swipe gestures, pinch zoom, double-tap zoom, localStorage persistence
  */
 
-const TOTAL_PAGES = 563;
+const TOTAL_PAGES = 360;
 const STORAGE_KEY = 'berezne-book-last-page';
 const SWIPE_THRESHOLD = 50;
 const SWIPE_VERTICAL_LIMIT = 100;

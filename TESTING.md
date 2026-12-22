@@ -24,9 +24,10 @@ rm -rf _site && npm run build:prod && npm test && node scripts/qa-check.js
 
 ## 2. Перевірка Workers (локально, до деплою)
 
-- `node --check workers/r2-pdf-proxy.js`
 - `node --check workers/cms-oauth-proxy.js`
 - `npm ci --dry-run` (синхронізованість `package-lock.json` для Cloudflare Pages).
+
+> `workers/r2-pdf-proxy.js` — legacy/неактивний, перевірка не потрібна.
 
 ## 3. Ручна перевірка після деплою (браузер і пристрої)
 
@@ -34,7 +35,7 @@ rm -rf _site && npm run build:prod && npm test && node scripts/qa-check.js
 - [ ] **Меморіал (`/memorial/`):** пагінація показує «Сторінка 1 з 9» … «Сторінка 9 з 9», пошук знаходить захисників із різним регістром і діакритикою (`іван` → `Іван`), працює `Escape`, `↑`/`↓`/`Enter`.
 - [ ] **Сторінка захисника (`/memorial/<slug>/`):** коректна навігація «Попередній / Наступний захисник», хлібні крихти, текст біографії не обрізаний.
 - [ ] **Читалка книги (`/book/`):** пряме посилання `/book/#42` переживає перезавантаження, працює `localStorage`, клавіші `←`/`→`/`Home`/`End`, свайп і зум на мобільному.
-- [ ] **Завантаження PDF (`/book/` і `/download/`):** кнопка скачує повний PDF (~71 МБ), працюють `HEAD` і `Range`-запити (`206 Partial Content`) на повільному з'єднанні.
+- [ ] **Завантаження PDF (`/book/` і `/download/`):** кнопка скачує повний PDF (~71 МБ) через GitHub Releases (тег `book-v1`), працюють `HEAD` і `Range`-запити (`206 Partial Content`) на повільному з'єднанні.
 - [ ] **Decap CMS (`/admin/`):** popup-вхід через GitHub, коректний `state`/CSRF, відправка `postMessage`, створення чернетки й публікація тестового запису.
 
 ## 4. Доступність (WCAG 2.1 AA) та продуктивність

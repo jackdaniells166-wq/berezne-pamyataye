@@ -1,4 +1,6 @@
-# Чекліст деплою (GitHub + Cloudflare Pages + Workers + R2)
+# Чекліст деплою (GitHub + Cloudflare Pages + Workers)
+
+> **Примітка:** PDF роздається через GitHub Releases (тег `book-v1`), R2 та `r2-pdf-proxy` — legacy/неактивні.
 
 Цей документ описує фактичний порядок запуску проєкту на гілці `master`.
 
@@ -6,7 +8,6 @@
 
 - [x] Репозиторій: `https://github.com/jackdaniells166-wq/berezne-pamyataye.git`, гілка `master`.
 - [x] `package-lock.json` синхронізовано (`npm ci --dry-run` проходить).
-- [x] `workers/r2-pdf-proxy.js` виправлено (`env.R2_BUCKET.get`, формат `range`, `HEAD`, `405`, `416`, CORS).
 - [x] `workers/cms-oauth-proxy.js` оновлено під Decap CMS popup handshake (CSRF `state`, `ALLOWED_ORIGINS`, `User-Agent`, безпечний JSON у `<script>`).
 - [x] Воркер `cms-oauth-proxy` задеплоєний на `https://cms-oauth-proxy.berezne-pamyataye.workers.dev` (ще з placeholder `GITHUB_CLIENT_ID`).
 - [x] `.github/workflows/pages.yml` налаштовано на гілку `master`.
@@ -35,20 +36,14 @@
    - `auth_endpoint: oauth/start`
    - узгодити схему полів `config.yml` із шаблонами (див. примітку в [CMS_INSTRUCTIONS.md](CMS_INSTRUCTIONS.md)).
 
-## 3. Cloudflare R2 та `r2-pdf-proxy`
+## 3. PDF на GitHub Releases (R2 та `r2-pdf-proxy` — legacy/неактивні)
 
-1. Активувати R2 у Cloudflare Dashboard (якщо ще не активовано).
-2. Створити бакет і завантажити книгу:
-   ```bash
-   npx wrangler r2 bucket create berezne-pamyataye-pdf
-   npx wrangler r2 object put berezne-pamyataye-pdf/pid-pokrovom-vichnosti.pdf --file=1.pdf
-   ```
-3. Задеплоїти воркер:
-   ```bash
-   npx wrangler deploy --config workers/r2-pdf-proxy/wrangler.toml
-   ```
-4. Оновити `src/_data/metadata.json` (`pdfUrl`) на фактичний URL воркера (`https://<r2-pdf-proxy>.workers.dev/api/pdf/download`) — або підключити маршрут `/api/pdf/*` на основному домені. (`book-reader.js` автоматично читає `data-pdf-url` з `metadata.pdfUrl`.)
-5. Перевірити `HEAD` і `Range` (`bytes=0-1023`) запити через `curl -I` / `curl -r 0-1023`.
+PDF книга доступна за адресою:
+`https://github.com/jackdaniells166-wq/berezne-pamyataye/releases/download/book-v1/pid-pokrovom-vichnosti.pdf`
+
+`src/_data/metadata.json` вже оновлено на цей URL. GitHub Releases підтримує `HEAD` і `Range` запити (перевірено `curl -sI -r 0-1023` → `206 Partial Content`).
+
+Файли `workers/r2-pdf-proxy.js` та `workers/r2-pdf-proxy/wrangler.toml` збережено як legacy/неактивні.
 
 ## 4. Cloudflare Pages і CI
 
