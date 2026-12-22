@@ -1,0 +1,5 @@
+fix: remove pdf-images from .gitignore to ensure deployment
+
+The pdf-images directory was ignored by git, causing Cloudflare Pages to not deploy the PDF page images.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
