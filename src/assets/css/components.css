@@ -773,6 +773,37 @@
   margin: 0;
 }
 
+/* Admin link in footer */
+.footer__admin {
+  text-align: center;
+  padding: var(--space-4) 0;
+  border-top: 1px solid rgba(227, 220, 203, 0.1);
+  margin-top: var(--space-8);
+}
+
+.footer__admin-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--type-body-sm);
+  color: rgba(245, 241, 232, 0.6);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: all var(--transition-fast);
+  padding: var(--space-1) var(--space-2);
+}
+
+.footer__admin-link:hover {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+.footer__admin-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
 /* ============================================================
    TILES — Alternating background sections
    ============================================================ */
