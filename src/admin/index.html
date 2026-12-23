@@ -10,9 +10,18 @@
 </head>
 <body>
   <script>
-    // Initialize Decap CMS
+    // Initialize Decap CMS v3
     window.CMS_MANUAL_INIT = true;
-    window.cms.init({ config: { load_config_file: true } });
+    if (window.CMS) {
+      window.CMS.init({ config: { load_config_file: true } });
+    } else {
+      // Fallback: wait for CMS to load
+      window.addEventListener('load', function() {
+        if (window.CMS) {
+          window.CMS.init({ config: { load_config_file: true } });
+        }
+      });
+    }
   </script>
 </body>
 </html>
