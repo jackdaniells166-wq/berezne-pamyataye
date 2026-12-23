@@ -1,0 +1,107 @@
+---
+title: "Preview: {{ entry.data.surname }} {{ entry.data.givenName }} {{ entry.data.patronymic }}"
+layout: "layouts/base.njk"
+permalink: false
+eleventyExcludeFromCollections: true
+---
+
+{% set defender = entry.data %}
+{% set isPreview = true %}
+
+<!-- DEFENDER PAGE PREVIEW -->
+<article class="defender-page">
+  <!-- Header with Photo and Meta -->
+  <header class="defender-header on-dark">
+    <nav class="defender-breadcrumb" aria-label="Хлібні крихти">
+      <ol class="defender-breadcrumb__list">
+        <li class="defender-breadcrumb__item">
+          <a href="/" class="defender-breadcrumb__link">Головна</a>
+        </li>
+        <li class="defender-breadcrumb__separator" aria-hidden="true">/</li>
+        <li class="defender-breadcrumb__item">
+          <a href="/memorial/" class="defender-breadcrumb__link">Меморіал</a>
+        </li>
+        <li class="defender-breadcrumb__separator" aria-hidden="true">/</li>
+        <li class="defender-breadcrumb__current defender-breadcrumb__item" aria-current="page">
+          {{ defender.surname }} {{ defender.givenName }}
+        </li>
+      </ol>
+    </nav>
+
+    <div class="defender-hero">
+      <!-- Photo -->
+      <div class="defender-photo-lg" aria-hidden="true">
+        {% if defender.photo %}
+        <img src="{{ defender.photo }}" alt="{{ defender.surname }} {{ defender.givenName }} {{ defender.patronymic }}" loading="eager">
+        {% else %}
+        <div class="defender-photo-lg__placeholder" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>Фото відсутнє</span>
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Name and Meta -->
+      <div>
+        <h1 class="hero__title" style="font-size: clamp(2rem, 4vw, 2.75rem); margin-bottom: var(--space-3); color: var(--color-text-inverse);">
+          {{ defender.surname }} {{ defender.givenName }} {{ defender.patronymic }}
+        </h1>
+
+        <div class="defender-meta">
+          {% if defender.hromada %}
+          <div class="defender-meta__item">
+            <span class="defender-meta__label">Громада</span>
+            <span class="defender-meta__value">{{ defender.hromada }}</span>
+          </div>
+          {% endif %}
+          {% if defender.rank %}
+          <div class="defender-meta__item">
+            <span class="defender-meta__label">Звання</span>
+            <span class="defender-meta__value">{{ defender.rank }}</span>
+          </div>
+          {% endif %}
+          {% if defender.birthDate %}
+          <div class="defender-meta__item">
+            <span class="defender-meta__label">Народився</span>
+            <span class="defender-meta__value">{{ defender.birthDate }}</span>
+          </div>
+          {% endif %}
+          {% if defender.deathDate %}
+          <div class="defender-meta__item">
+            <span class="defender-meta__label">Помер</span>
+            <span class="defender-meta__value">{{ defender.deathDate }}</span>
+          </div>
+          {% endif %}
+          {% if defender.burialPlace %}
+          <div class="defender-meta__item">
+            <span class="defender-meta__label">Поховано</span>
+            <span class="defender-meta__value">{{ defender.burialPlace }}</span>
+          </div>
+          {% endif %}
+        </div>
+
+        {% if defender.awards %}
+        <div class="defender-awards">
+          <h3 class="defender-awards__title">Нагороди</h3>
+          <div class="defender-awards__list">{{ defender.awards | safe }}</div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <!-- Content: Biography, Burial, Source -->
+  <div class="defender-content">
+    <div class="defender-main">
+      {% if defender.body %}
+      <section class="defender-section" aria-labelledby="bio-title">
+        <h2 class="defender-section__title" id="bio-title">Біографія</h2>
+        <div class="defender-bio">{{ defender.body | safe }}</div>
+      </section>
+      {% endif %}
+    </div>
+  </div>
+</article>

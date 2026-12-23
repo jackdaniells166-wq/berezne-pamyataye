@@ -21,6 +21,8 @@ collections:
     folder: "src/content/defenders"
     create: true
     slug: "{{fields.surname}}-{{fields.givenName}}-{{fields.patronymic}}"
+    preview_path: "/memorial/{{slug}}/"
+    preview_iframe_origin: "https://berezne-pamyataye.pages.dev"
     fields:
       - {label: "Прізвище", name: "surname", widget: "string", required: true}
       - {label: "Ім'я", name: "givenName", widget: "string", required: true}
@@ -36,7 +38,6 @@ collections:
       - {label: "Фото", name: "photo", widget: "image", required: false}
       - {label: "Сторінка книги (початок)", name: "bookPageStart", widget: "number", required: false, min: 1}
       - {label: "Сторінка книги (кінець)", name: "bookPageEnd", widget: "number", required: false, min: 1}
-      - {label: "Slug (автогенерується)", name: "slug", widget: "string", required: false}
 
 site_url: https://berezne-pamyataye.pages.dev
 display_url: https://berezne-pamyataye.pages.dev
