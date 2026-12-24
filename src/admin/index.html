@@ -3,39 +3,96 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CMS — Березнівщина пам'ятає</title>
+  <title>Admin CMS — Березнівщина пам'ятає</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/decap-cms@3.4.0/dist/cms.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/decap-cms@3.4.0/dist/decap-cms.css">
   <style>
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f8f5ee; }
-    #decap-cms-loading { display: flex; align-items: center; justify-content: center; min-height: 100vh; font-size: 1.25rem; color: #0D3B34; }
-    #decap-cms-loading svg { width: 48px; height: 48px; margin-right: 1rem; color: #C5A059; animation: spin 1s linear infinite; }
-    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #f8f5ee;
+      color: #1b2624;
+    }
+    .container { max-width: 800px; margin: 0 auto; }
+    .admin-header {
+      text-align: center;
+      margin-bottom: 30px;
+      border-bottom: 2px solid var(--color-primary);
+      padding-bottom: 15px;
+    }
+    .login-btn {
+      display: inline-block;
+      background: var(--color-primary);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: opacity 0.3s;
+    }
+    .footer-admin-link {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--color-accent);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer__admin-link:hover { background: var(--color-accent-soft); }
+    .admin-header h1 {
+      font-family: var(--font-family-display);
+      font-size: 2rem;
+      color: var(--color-primary);
+      margin-bottom: 10px;
+    }
+    .login-spinner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
   </style>
 </head>
 <body>
-  <div id="decap-cms-loading" role="status" aria-live="polite">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
-    Завантаження адмінки...
+  <div class="container">
+    <div class="admin-header">
+      <h1>Admin CMS</h1>
+      <p>Додавання та редагування захисників Березнівщини пам'ятає</p>
+    </div>
+
+    <div class="login-spinner">
+      <svg viewBox="0 0 50 50" width="50" height="50" viewBox="0 0 50 50" fill="none" fill-rule="evenodd">
+        <circle cx="25" cy="25" r="20" stroke="currentColor" stroke-width="2" fill="none" class="spin-svg"/>
+        <path d="M25 5 L25 35" stroke="currentColor" stroke-width="2" fill="none" class="spin-path"/>
+      </svg>
+      <span>Завантаження адмінки...</span>
+    </div>
+
+    <div class="container">
+      <h2>Захистники Березнівщини пам'ятає</h2>
+      <div class="admin-content">
+        <!-- Decap CMS will load here -->
+      </div>
+    </div>
+
+    <div class="footer__admin-link" target="_blank" rel="noopener">
+      <svg class="footer__admin-icon" viewBox="0 0 24 24" fill="none" fill-rule="evenodd">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+      </svg>
+      Адмінка
+    </a>
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/decap-cms@3.4.0/dist/decap-cms.js"></script>
-  <script>
-    // Initialize Decap CMS v3
-    window.CMS_MANUAL_INIT = true;
-    function initCMS() {
-      if (window.CMS) {
-        window.CMS.init({ config: { load_config_file: true } });
-        document.getElementById('decap-cms-loading').style.display = 'none';
-      } else {
-        setTimeout(initCMS, 100);
-      }
-    }
-    // Wait for script to load
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initCMS);
-    } else {
-      initCMS();
-    }
-  </script>
 </body>
 </html>
