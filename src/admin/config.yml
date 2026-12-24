@@ -1,16 +1,6 @@
 backend:
-  name: github
-  branch: master
-  repo: jackdaniells166-wq/berezne-pamyataye
-  base_url: https://cms-oauth-proxy.berezne-pamyataye.workers.dev
-  auth_endpoint: oauth/start
+  name: local
   site_url: https://berezne-pamyataye.pages.dev
-  commit_messages:
-    create: 'Create {{collection}} "{{slug}}"'
-    update: 'Update {{collection}} "{{slug}}"'
-    delete: 'Delete {{collection}} "{{slug}}"'
-    uploadMedia: '[skip ci] Upload "{{path}}"'
-    deleteMedia: '[skip ci] Delete "{{path}}"'
 
 media_folder: "src/assets/images/defenders"
 public_folder: "/assets/images/defenders"
